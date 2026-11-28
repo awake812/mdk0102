@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Dynamic</title><body>
+<div id="placeholder">Загрузка...</div>
+<script>
+  setTimeout(() => {
+    const button = document.createElement('button');
+    button.id = 'startButton';
+    button.textContent = 'Start';
+    button.addEventListener('click', () => {
+      const result = document.createElement('p');
+      result.id = 'completedMessage';
+      result.textContent = 'Completed';
+      document.body.appendChild(result);
+    });
+    document.body.appendChild(button);
+  }, 900);
+  setTimeout(() => {
+    const p = document.createElement('p');
+    p.id = 'loadedMessage';
+    p.textContent = 'Данные загружены';
+    document.body.appendChild(p);
+  }, 2000);
+</script>
+</body></html>
