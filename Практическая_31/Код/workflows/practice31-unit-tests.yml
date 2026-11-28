@@ -1,0 +1,22 @@
+name: Practice 31 - Unit tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [practice-31]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore src/MDK0102.sln
+      - run: dotnet test src/LibraryTests/LibraryTests.csproj --filter "Category=unit" --logger "trx;LogFileName=results.trx" --results-directory TestResults
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: '**/TestResults/*.trx'

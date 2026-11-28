@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Demo login</title>
+<body>
+  <nav aria-label="Основная навигация">
+    <a id="menuHome" href="#home">Главная</a>
+    <a id="menuCatalog" href="#catalog">Каталог</a>
+    <a id="menuAbout" href="#about">О проекте</a>
+  </nav>
+  <h1>Вход</h1>
+  <label>Логин <input id="username" type="text" name="username"></label>
+  <label>Пароль <input id="password" type="password" name="password"></label>
+  <button id="loginBtn" class="btn-primary" onclick="login()">Войти</button>
+  <p id="welcome" hidden>Добро пожаловать</p>
+  <p id="loginError" role="alert" hidden>Неверный логин или пароль</p>
+  <script>
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const accepted = username === 'student@example.test' && password === 'Passw0rd!';
+      document.getElementById('welcome').hidden = !accepted;
+      document.getElementById('loginError').hidden = accepted;
+      if (accepted) history.replaceState({}, '', '#dashboard');
+    }
+  </script>
+</body>
+</html>
